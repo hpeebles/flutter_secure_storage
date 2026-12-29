@@ -105,11 +105,8 @@ class KeyCipherImplementationRSA18 implements KeyCipher {
     }
 
     protected Cipher getRSACipher() throws Exception {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-            return Cipher.getInstance("RSA/ECB/PKCS1Padding", "AndroidOpenSSL"); // error in android 6: InvalidKeyException: Need RSA private or public key
-        } else {
-            return Cipher.getInstance("RSA/ECB/PKCS1Padding", "AndroidKeyStoreBCWorkaround"); // error in android 5: NoSuchProviderException: Provider not available: AndroidKeyStoreBCWorkaround
-        }
+        // No provider named: init picks the one that takes the key.
+        return Cipher.getInstance("RSA/ECB/PKCS1Padding");
     }
 
     protected AlgorithmParameterSpec getAlgorithmParameterSpec() {

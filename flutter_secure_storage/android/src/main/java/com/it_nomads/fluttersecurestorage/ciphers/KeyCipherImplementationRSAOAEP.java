@@ -46,7 +46,8 @@ class KeyCipherImplementationRSAOAEP extends KeyCipherImplementationRSA18 {
 
     @Override
     protected Cipher getRSACipher() throws Exception {
-        return Cipher.getInstance("RSA/ECB/OAEPPadding", "AndroidKeyStoreBCWorkaround");
+        // No provider named: init picks the one that takes the key.
+        return Cipher.getInstance("RSA/ECB/OAEPPadding");
     }
 
     protected AlgorithmParameterSpec getAlgorithmParameterSpec() {
